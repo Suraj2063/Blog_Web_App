@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post - Blog App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="nav-brand" href="index.html">Northstar Blog</a>
+        <div class="nav-links">
+            <a href="index.html">← Back to Home</a>
+            <span id="username-display"></span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="post-layout">
+            <div>
+                <div id="post-content"></div>
+
+                <div class="comments-section">
+                    <div class="section-heading" style="margin-bottom: 0;">
+                        <div>
+                            <p class="eyebrow">Discussion</p>
+                            <h3 class="section-title" style="font-size: 1.6rem;">Comments</h3>
+                        </div>
+                    </div>
+                    <div id="comments-container"></div>
+
+                    <div id="comment-form-section">
+                        <h4 class="section-title" style="font-size: 1.15rem; margin-bottom: 12px;">Add a Comment</h4>
+                        <textarea id="comment-input" placeholder="Write your comment..."></textarea>
+                        <button onclick="addComment()" class="btn btn-primary">Post Comment</button>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="post-sidebar">
+                <div class="sidebar-card">
+                    <p class="eyebrow">Reading guide</p>
+                    <h3>What this page adds</h3>
+                    <p class="muted-copy">The post view now feels like a full article page, with supporting context beside the content instead of an empty column.</p>
+                    <div id="tag-list" class="tag-list"></div>
+                </div>
+                <div class="sidebar-card">
+                    <p class="eyebrow">At a glance</p>
+                    <ul class="sidebar-list">
+                        <li><strong>Reading time</strong><span id="reading-time">-</span></li>
+                        <li><strong>Comments</strong><span id="comment-count">-</span></li>
+                        <li><strong>Status</strong><span>Live discussion</span></li>
+                    </ul>
+                </div>
+                <div class="sidebar-card">
+                    <p class="eyebrow">Next step</p>
+                    <h3>Keep the flow going</h3>
+                    <p class="muted-copy">Create a post, read the comments, or head back to the feed to open another story.</p>
+                    <div class="hero-actions" style="margin-top: 16px;">
+                        <a class="btn btn-secondary" href="index.html">Back to feed</a>
+                        <a class="btn btn-primary" href="create-post.html">Write one</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span>Northstar Blog</span>
+        <span>Thoughtful comments welcome</span>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/post.js"></script>
+</body>
+</html>

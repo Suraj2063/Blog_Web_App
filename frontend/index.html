@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f0e8">
+    <title>Northstar Blog</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="nav-brand" href="index.html">Northstar Blog</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="create-post.html" id="create-link" style="display:none">Create Post</a>
+            <a href="login.html" id="login-link">Login</a>
+            <a href="register.html" id="register-link">Register</a>
+            <button id="logout-btn" style="display:none">Logout</button>
+            <span id="username-display"></span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Fresh writing, better layout</span>
+                <h1>Read stories that feel worth opening.</h1>
+                <p class="hero-lede">A cleaner blog front-end with editorial spacing, stronger typography, and static starter content so the page feels complete even when the feed is still small.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#latest-posts">Explore latest posts</a>
+                    <a class="btn btn-secondary" href="create-post.html">Start a post</a>
+                </div>
+                <div class="hero-note">
+                    <span class="pill">Designed for readability</span>
+                    <span class="pill">Responsive on mobile</span>
+                    <span class="pill">Static preview data included</span>
+                </div>
+            </div>
+
+            <aside class="hero-panel">
+                <div class="panel-card">
+                    <p class="eyebrow">Editor’s desk</p>
+                    <h3>Today’s focus</h3>
+                    <p>Turn a basic feed into a polished reading experience with hierarchy, spacing, and better contrast.</p>
+                </div>
+                <div class="panel-card" id="home-stats"></div>
+            </aside>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Featured angles</p>
+                    <h2 class="section-title">A layout with a little more personality.</h2>
+                </div>
+                <p class="section-subtitle">These static topic cards are there to make the home page feel curated, even before the database is full.</p>
+            </div>
+            <div id="featured-topics" class="topic-grid"></div>
+        </section>
+
+        <section class="section" id="latest-posts">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Latest stories</p>
+                    <h2 class="section-title">Latest Posts</h2>
+                </div>
+                <p class="section-subtitle">The feed below comes from the API when available, with polished static starter content as a fallback.</p>
+            </div>
+            <div id="posts-container" class="posts-grid">
+                <div class="post-card"><p class="muted-copy">Loading posts...</p></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>Northstar Blog</span>
+        <span>Built for a cleaner reading experience</span>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

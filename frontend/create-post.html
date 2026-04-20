@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post - Northstar Blog</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="nav-brand" href="index.html">Northstar Blog</a>
+        <div class="nav-links">
+            <a href="index.html">← Back</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-layout">
+            <div class="form-container">
+                <span class="eyebrow">New story</span>
+                <h2>Create New Post</h2>
+                <p class="form-hint">Write a clear title, then let the content carry the story. Keep the intro strong.</p>
+                <div id="error-msg" class="error-msg" style="display:none"></div>
+
+                <form id="create-post-form">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" placeholder="Post title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="content">Content</label>
+                        <textarea id="content" rows="12" placeholder="Write your post..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Publish Post</button>
+                </form>
+            </div>
+
+            <aside class="info-panel">
+                <span class="eyebrow">Writing tips</span>
+                <h3 class="section-title" style="font-size: 1.6rem; margin-top: 10px;">A few cues that make a post feel finished.</h3>
+                <p class="muted-copy" style="margin-top: 12px;">Short paragraphs, a strong lead, and a title that explains why the post matters will make the page feel much more complete.</p>
+                <div class="mini-stat"><strong>Lead strong</strong><span>Open with the part readers care about.</span></div>
+                <div class="mini-stat"><strong>Keep it readable</strong><span>Use white space and shorter blocks.</span></div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span>Northstar Blog</span>
+        <span>Draft your next article</span>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        API.getCurrentUser().then(res => {
+            if (!res.ok) window.location.href = 'login.html';
+        }).catch(() => {
+            window.location.href = 'login.html';
+        });
+
+        document.getElementById('create-post-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value;
+            const content = document.getElementById('content').value;
+
+            const res = await API.createPost({ title, content });
+            let data = {};
+
+            try {
+                data = await res.json();
+            } catch (err) {
+                data = {};
+            }
+
+            if (res.ok) {
+                window.location.href = `post.html?id=${data.id}`;
+            } else {
+                const errorEl = document.getElementById('error-msg');
+                errorEl.style.display = 'block';
+                errorEl.textContent = data.error || data.detail || 'Error creating post';
+            }
+        });
+    </script>
+</body>
+</html>
